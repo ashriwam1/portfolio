@@ -1,0 +1,209 @@
+import { motion, AnimatePresence } from 'framer-motion';
+import { NavLink } from 'react-router-dom';
+import { Github, Smile, Binoculars, GraduationCap, Award, Trophy, X, CheckCircle, AlertCircle, Loader } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import emailjs from '@emailjs/browser';
+import pfp from '../assets/pfp.png';
+import { downloadCV } from '../utils/downloadCV';
+
+const RATE_LIMIT_MS = 60 * 60 * 1000;
+
+const ROLES = ['Data Scientist', 'ML Engineer', 'Full Stack Developer', 'Investment Analyst', 'Problem Solver'];
+
+const AnimatedRole = () => {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setIndex(i => (i + 1) % ROLES.length), 2400);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="h-[17px] overflow-hidden flex items-center justify-center mt-0.5">
+      <AnimatePresence mode="wait">
+        <motion.p key={index}
+          initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }}
+          transition={{ duration: 0.3, ease: 'easeInOut' }}
+          className="text-[10px] text-[#3800c2] font-bold tracking-wider whitespace-nowrap">
+          {ROLES[index]}
+        </motion.p>
+      </AnimatePresence>
+    </div>
+  );
+};
+
+const LeetCodeIcon = ({ size = 20 }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+  </svg>
+);
+
+const Toolbox = () => (
+  <div className="flex flex-col items-center">
+    <div className="grid grid-cols-3 gap-[8px] p-2 relative">
+      <div className="absolute inset-2 bg-[#caabff] blur-[25px] opacity-70 rounded-full z-0 pointer-events-none" />
+      <a href="https://www.linkedin.com/in/ashriwam/" target="_blank" rel="noopener noreferrer"
+        className="w-[54px] h-[48px] flex items-center justify-center bg-[#caabff] text-white rounded-tl-[16px] rounded-tr-[3px] rounded-bl-[3px] rounded-br-[3px] hover:bg-[#b078fa] transition-colors duration-300 z-10 shadow-sm" title="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+      </a>
+      <a href="https://github.com/ashriwam1" target="_blank" rel="noopener noreferrer"
+        className="w-[54px] h-[48px] flex items-center justify-center bg-[#caabff] text-white rounded-tr-[16px] rounded-tl-[3px] rounded-bl-[3px] rounded-br-[3px] hover:bg-[#b078fa] transition-colors duration-300 z-10 shadow-sm" title="GitHub">
+        <Github size={22} fill="currentColor" strokeWidth={0} />
+      </a>
+      <a href="https://leetcode.com/u/Ashriwam/" target="_blank" rel="noopener noreferrer"
+        className="w-[54px] h-[48px] flex items-center justify-center bg-[#caabff] text-white rounded-[3px] hover:bg-[#b078fa] transition-colors duration-300 z-10 shadow-sm" title="LeetCode">
+        <LeetCodeIcon size={20} />
+      </a>
+      <a href="tel:+919576469735"
+        className="w-[54px] h-[48px] flex items-center justify-center bg-[#caabff] text-white rounded-bl-[16px] rounded-tl-[3px] rounded-tr-[3px] rounded-br-[3px] hover:bg-[#b078fa] transition-colors duration-300 z-10 shadow-sm" title="Call">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.12.45 2.33.69 3.58.69a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.24 2.46.69 3.58a1 1 0 01-.21 1.11l-2.36 2.1z"/></svg>
+      </a>
+      <a href="mailto:shivamkumarm2320@gmail.com"
+        className="col-span-2 h-[48px] flex items-center justify-center bg-[#caabff] text-white rounded-br-[16px] rounded-tl-[3px] rounded-tr-[3px] rounded-bl-[3px] hover:bg-[#b078fa] transition-colors duration-300 z-10 shadow-sm" title="Email">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </a>
+    </div>
+  </div>
+);
+
+const navItems = [
+  { path: '/', label: 'ABOUT ME', icon: Smile },
+  { path: '/projects', label: 'PROJECTS', icon: Binoculars },
+  { path: '/education', label: 'EDUCATION', icon: GraduationCap },
+  { path: '/certificates', label: 'CERTIFICATES', icon: Award },
+  { path: '/achievements', label: 'ACHIEVEMENTS', icon: Trophy },
+];
+
+const Sidebar = () => {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [honeypot, setHoneypot] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState(false);
+  const [rateLimited, setRateLimited] = useState(() => {
+    const last = localStorage.getItem('contact_last_sent');
+    return last && Date.now() - Number(last) < RATE_LIMIT_MS;
+  });
+  const [cooldownLeft, setCooldownLeft] = useState(() => {
+    const last = localStorage.getItem('contact_last_sent');
+    if (!last) return 0;
+    const r = RATE_LIMIT_MS - (Date.now() - Number(last));
+    return r > 0 ? Math.ceil(r / 60000) : 0;
+  });
+
+  const handleChange = (e) => setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (honeypot) return;
+    const last = localStorage.getItem('contact_last_sent');
+    if (last && Date.now() - Number(last) < RATE_LIMIT_MS) {
+      setCooldownLeft(Math.ceil((RATE_LIMIT_MS - (Date.now() - Number(last))) / 60000));
+      setRateLimited(true); return;
+    }
+    setSending(true); setSent(false); setSendError(false);
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        { from_name: formData.name, from_email: formData.email, subject: formData.subject, message: formData.message, to_email: 'shivamkumarm2320@gmail.com' },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+      localStorage.setItem('contact_last_sent', String(Date.now()));
+      setSent(true); setRateLimited(false);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => setSent(false), 4000);
+    } catch {
+      setSendError(true); setTimeout(() => setSendError(false), 4000);
+    } finally { setSending(false); }
+  };
+
+  return (
+    <aside className="hidden md:flex w-80 h-full border-r border-gray-200 flex-col justify-between shrink-0 bg-white z-20 overflow-hidden relative">
+      <div className="flex-1 w-full flex flex-col items-center justify-evenly py-6">
+
+        {/* Profile photo → blob-download CV on click */}
+        <div className="flex flex-col items-center gap-2">
+          <button onClick={downloadCV}
+            className="w-36 h-36 rounded-full overflow-hidden border-4 border-[#F3F4F6] shadow-[0_0_30px_rgba(140,82,255,0.4)] relative group transition-shadow duration-500 block cursor-pointer bg-transparent p-0">
+            <img src={pfp} alt="Shivam Kumar" className="w-full h-full object-cover transition-all duration-400 group-hover:scale-105 group-hover:blur-[3px] group-hover:brightness-75 relative z-10" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 rounded-full bg-[#3800c2]/30 backdrop-blur-[1px]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="mb-1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span className="text-white text-[9px] font-bold tracking-wider uppercase text-center leading-tight px-1">Download<br/>CV</span>
+            </div>
+          </button>
+          <div className="text-center">
+            <p className="font-bold text-[13px] tracking-widest text-gray-900">SHIVAM KUMAR</p>
+            <AnimatedRole />
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <nav className="w-full flex justify-center">
+          <div className="flex flex-col gap-1 items-start w-[160px]">
+            {navItems.map((item) => (
+              <NavLink key={item.path} to={item.path}
+                className={({ isActive }) =>
+                  `flex items-center text-[14px] font-inter font-semibold tracking-widest transition-colors duration-300 relative group h-8 ${isActive ? 'text-[#3800c2]' : 'text-gray-900 hover:text-[#3800c2]'}`
+                }>
+                {({ isActive }) => (
+                  <div className="flex flex-row items-center w-full relative">
+                    <item.icon size={21} strokeWidth={isActive ? 3 : 2.5} className="z-10 transition-colors duration-300" />
+                    <div className={`absolute left-[40px] w-[2.5px] h-[22px] rounded-full bg-[#3800c2] transition-all duration-300 ease-out origin-center ${isActive ? 'opacity-50 scale-y-100' : 'opacity-0 scale-y-0'}`} />
+                    <span className={`ml-6 transition-transform duration-300 font-bold ease-in-out ${isActive ? 'translate-x-3 text-[16px]' : 'translate-x-0 text-[15px]'}`}>{item.label}</span>
+                  </div>
+                )}
+              </NavLink>
+            ))}
+          </div>
+        </nav>
+
+        <Toolbox />
+      </div>
+
+      {/* Contact */}
+      <AnimatePresence>
+        {isContactOpen ? (
+          <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            className="absolute inset-x-0 bottom-0 z-30 bg-white rounded-t-[30px] border border-gray-300 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] flex flex-col pt-0 pb-6 px-0 overflow-hidden"
+            style={{ height: '520px' }}>
+            <div className="w-full bg-[#c8a2fc] py-3 flex items-center justify-between px-6 mb-4">
+              <span className="text-white font-semibold text-xs tracking-widest text-center w-full">CONTACT</span>
+              <button onClick={() => setIsContactOpen(false)} className="absolute right-4 text-white hover:text-gray-200"><X size={16} strokeWidth={3} /></button>
+            </div>
+            <form onSubmit={handleSubmit} className="px-6 space-y-3 flex-1 overflow-y-auto">
+              <div><label className="block text-[11px] font-bold text-gray-800 mb-1">Name</label><input name="name" value={formData.name} onChange={handleChange} required type="text" className="w-full px-3 py-2 bg-[#f0f0f0] border border-gray-300 rounded-md text-sm focus:outline-none focus:border-[#c8a2fc]" /></div>
+              <div><label className="block text-[11px] font-bold text-gray-800 mb-1">Email</label><input name="email" value={formData.email} onChange={handleChange} required type="email" className="w-full px-3 py-2 bg-[#f0f0f0] border border-gray-300 rounded-md text-sm focus:outline-none focus:border-[#c8a2fc]" /></div>
+              <div><label className="block text-[11px] font-bold text-gray-800 mb-1">Subject</label><input name="subject" value={formData.subject} onChange={handleChange} required type="text" className="w-full px-3 py-2 bg-[#f0f0f0] border border-gray-300 rounded-md text-sm focus:outline-none focus:border-[#c8a2fc]" /></div>
+              <div><label className="block text-[11px] font-bold text-gray-800 mb-1">Message</label><textarea name="message" value={formData.message} onChange={handleChange} required rows="4" className="w-full px-3 py-2 bg-[#f0f0f0] border border-gray-300 rounded-md text-sm focus:outline-none focus:border-[#c8a2fc] resize-none" /></div>
+              <div className="pt-2 pb-2">
+                <input type="text" name="_hp_field" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+                {sent && <div className="flex items-center gap-2 text-green-600 text-xs font-semibold mb-2"><CheckCircle size={14} /> Message sent!</div>}
+                {sendError && <div className="flex items-center gap-2 text-red-500 text-xs font-semibold mb-2"><AlertCircle size={14} /> Failed. Try again.</div>}
+                {rateLimited && <div className="flex items-center gap-2 text-amber-600 text-xs font-semibold mb-2"><AlertCircle size={14} /> Wait {cooldownLeft}m.</div>}
+                <button type="submit" disabled={sending || rateLimited} className="w-full py-2.5 bg-[#c8a2fc] hover:bg-[#b078fa] disabled:opacity-60 text-white rounded-md font-semibold text-xs tracking-widest flex items-center justify-center gap-2">
+                  {sending ? <><Loader size={14} className="animate-spin" /> SENDING...</> : 'SEND'}
+                </button>
+              </div>
+            </form>
+          </motion.div>
+        ) : (
+          <div className="w-full mt-auto sticky bottom-0 z-10 bg-white">
+            <button onClick={() => setIsContactOpen(true)}
+              className="w-full py-2 bg-[#c8a2fc] hover:bg-[#b078fa] border-t border-l border-r border-black text-white font-semibold tracking-widest text-[13px] transition-all duration-300 rounded-t-[30px] rounded-b-none border-b-0 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+              CONTACT
+            </button>
+          </div>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {isContactOpen && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="absolute inset-0 bg-white/50 backdrop-blur-[8px] z-20 pointer-events-none" />
+        )}
+      </AnimatePresence>
+    </aside>
+  );
+};
+
+export default Sidebar;
